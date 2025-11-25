@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Philly Flame Cheesesteaks</title>
+
+  <style>
+    /* -----------------------------
+       ROOT COLOR VARIABLES
+       Makes it easy to change colors later
+    ----------------------------- */
+    :root {
+      --bg: #ffffff;     /* Main background */
+      --text: #111111;   /* Main text color */
+      --accent: #e50914; /* Red accent color */
+      --muted: #f4f4f4;  /* Light gray section background */
+      --border: #dddddd; /* Soft card border */
+    }
+
+    /* Remove default margins/padding */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* GLOBAL STYLES */
+    body {
+      font-family: system-ui, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* Centers content and limits width */
+    .container {
+      width: 90%;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    /* -----------------------------
+       HEADER + NAVIGATION BAR
+    ----------------------------- */
+    header {
+      background-color: #000;
+      color: #fff;
+      position: sticky; /* Stays at top when scrolling */
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.75rem 0;
+    }
+
+    /* Logo area */
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      font-size: 1rem;
+    }
+
+    .logo-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 2px solid #fff;
+      background: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+    }
+
+    /* Navigation list */
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    /* Nav links */
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      position: relative;
+      font-size: 0.95rem;
+    }
+
+    /* Red underline animation on hover */
+    nav a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 0;
+      height: 2px;
+      background-color: var(--accent);
+      transition: width 0.25s ease;
+    }
+
+    nav a:hover::after {
+      width: 100%;
+    }
+
+    /* -----------------------------
+       HERO SECTION (Top Banner)
+    ----------------------------- */
+    .hero {
+      background: radial-gradient(circle at top left, #333 0, #000 55%, #111 100%);
+      color: #fff;
+      padding: 3.5rem 0 3rem;
+    }
+
+    /* Hero layout: 2 columns */
+    .hero-inner {
+      display: grid;
+      grid-template-columns: 3fr 2.5fr;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    /* Badge above title */
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      background-color: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    /* Red dot in the badge */
+    .hero-badge span {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background-color: var(--accent);
+      display: inline-block;
+    }
+
+    /* Large hero title */
+    .hero h1 {
+      font-size: clamp(2.1rem, 4vw, 3.2rem);
+      margin-top: 1rem;
+      margin-bottom: 0.75rem;
+    }
+
+    /* Makes only certain words red */
+    .hero h1 span {
+      color: var(--accent);
+    }
+
+    /* Mini call-to-action row under text */
+    .hero-cta {
+      margin-top: 1.75rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    /* Main red button */
+    .btn-primary {
+      background-color: var(--accent);
+      border: none;
+      color: #fff;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      padding: 0.85rem 1.75rem;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 600;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.35);
+      transition: 0.1s ease;
+    }
+
+    .btn-primary:hover {
+      background-color: #ff1f2b;
+      transform: translateY(-1px);
+    }
+
+    /* The menu preview card on the right side */
+    .hero-card {
+      background-color: #111;
+      border-radius: 18px;
+      padding: 1.4rem 1.5rem;
+      border: 1px solid rgba(255,255,255,0.08);
+      box-shadow: 0 22px 40px rgba(0,0,0,0.6);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Light effects on hero cards */
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      inset: -30%;
+      background:
+        radial-gradient(circle at 0% 0%, rgba(229,9,20,0.35) 0, transparent 40%),
+        radial-gradient(circle at 100% 100%, rgba(255,255,255,0.06) 0, transparent 45%);
+    }
+
+    /* Menu list styling inside hero card */
+    .hero-item {
+      margin-top: 0.75rem;
+      padding-top: 0.75rem;
+      border-top: 1px dashed rgba(255,255,255,0.2);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* -----------------------------
+       SECTION BASE STYLING
+    ----------------------------- */
+    section {
+      padding: 3rem 0;
+    }
+
+    /* Alternating section background */
+    section:nth-of-type(even) {
+      background-color: var(--muted);
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    /* -----------------------------
+       ABOUT US SECTION
+    ----------------------------- */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 3fr 2.5fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    /* Small highlight “pills” */
+    .pill {
+      padding: 0.45rem 0.85rem;
+      border-radius: 999px;
+      background-color: #fff;
+      border: 1px solid var(--border);
+      font-size: 0.8rem;
+    }
+
+    /* Right-side about card */
+    .about-card {
+      background-color: #fff;
+      border-radius: 18px;
+      padding: 1.25rem 1.5rem;
+      border: 1px solid var(--border);
+      box-shadow: 0 14px 30px rgba(0,0,0,0.08);
+    }
+
+    /* -----------------------------
+       MENU SECTION
+    ----------------------------- */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    /* Individual menu item cards */
+    .menu-card {
+      background-color: #fff;
+      border-radius: 18px;
+      padding: 1.2rem;
+      border: 1px solid var(--border);
+      box-shadow: 0 12px 26px rgba(0,0,0,0.06);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    /* Price text */
+    .menu-price {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    /* -----------------------------
+       LOCATION SECTION
+    ----------------------------- */
+    .location-grid {
+      display: grid;
+      grid-template-columns: 3fr 3fr;
+      gap: 2rem;
+    }
+
+    /* Location info card */
+    .location-card {
+      background-color: #fff;
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      padding: 1.4rem;
+      box-shadow: 0 12px 26px rgba(0,0,0,0.06);
+    }
+
+    /* Google map embed */
+    iframe {
+      width: 100%;
+      min-height: 270px;
+      border-radius: 18px;
+      border: 0;
+      box-shadow: 0 18px 30px rgba(0,0,0,0.2);
+    }
+
+    /* -----------------------------
+       FOOTER
+    ----------------------------- */
+    footer {
+      background-color: #000;
+      color: #fff;
+      padding: 1.2rem 0;
+      font-size: 0.8rem;
+    }
+
+    /* -----------------------------
+       RESPONSIVE MEDIA QUERIES
+       Ensures mobile friendliness
+    ----------------------------- */
+
+    /* Tablets and below */
+    @media (max-width: 900px) {
+      .hero-inner,
+      .about-grid,
+      .location-grid {
+        grid-template-columns: 1fr; /* stack into 1 column */
+      }
+
+      .hero {
+        padding: 2.5rem 0 2rem;
+      }
+    }
+
+    /* Small tablets */
+    @media (max-width: 768px) {
+      .nav-bar {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      nav ul {
+        flex-wrap: wrap;
+      }
+
+      .menu-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    /* Phones */
+    @media (max-width: 540px) {
+      .menu-grid {
+        grid-template-columns: 1fr; /* Single column */
+      }
+
+      .hero-cta {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- =======================================================
+       NAVIGATION BAR
+  ======================================================== -->
+  <header>
+    <div class="container nav-bar">
+      <!-- Logo -->
+      <div class="logo">
+        <div class="logo-mark">PF</div>
+        <div>Philly Flame<br><span style="font-size:0.75rem;opacity:0.7;">Cheesesteaks</span></div>
+      </div>
+
+      <!-- Navigation Links -->
+      <nav>
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#menu">Menu</a></li>
+          <li><a href="#location">Location</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- =======================================================
+       HERO SECTION (FIRST BIG SECTION)
+  ======================================================== -->
+  <section class="hero">
+    <div class="container hero-inner">
+
+      <!-- Left column text -->
+      <div>
+        <div class="hero-badge">
+          <span></span>
+          South Philly Style • Since 2012
+        </div>
+
+        <h1>Cheesesteaks with a <span>little heat</span> & a lot of heart.</h1>
+
+        <p>Griddled ribeye, melty cheese, toasted rolls, and that Philly attitude you can taste.</p>
+
+        <div class="hero-cta">
+          <button class="btn-primary">Order Now (Coming Soon)</button>
+          <div class="hero-note">Walk-ins welcome • Late-night bites</div>
+        </div>
+      </div>
+
+      <!-- Right column menu preview card -->
+      <div class="hero-card">
+        <div class="hero-card-inner">
+          <h3>Tonight's Top Picks</h3>
+
+          <!-- Item 1 -->
+          <div class="hero-item">
+            <div>
+              <div class="hero-item-name">Classic Philly</div>
+              <div class="hero-item-tagline">Ribeye, onions, provolone</div>
+            </div>
+            <div class="hero-item-price">$12.50</div>
+          </div>
+
+          <!-- Item 2 -->
+          <div class="hero-item">
+            <div>
+              <div class="hero-item-name">South Street Heat</div>
+              <div class="hero-item-tagline">Spicy peppers & cheese sauce</div>
+            </div>
+            <div class="hero-item-price">$13.75</div>
+          </div>
+
+          <!-- Item 3 -->
+          <div class="hero-item">
+            <div>
+              <div class="hero-item-name">Mushroom Melt</div>
+              <div class="hero-item-tagline">Mushrooms, onions, white American</div>
+            </div>
+            <div class="hero-item-price">$13.25</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =======================================================
+       ABOUT SECTION
+  ======================================================== -->
+  <section id="about">
+    <div class="container">
+
+      <!-- Section header text -->
+      <div class="section-header">
+        <div class="section-kicker">About Us</div>
+        <h2 class="section-title">A little Philly in every bite</h2>
+      </div>
+
+      <!-- Two-column layout -->
+      <div class="about-grid">
+
+        <!-- LEFT: About text -->
+        <div class="about-text">
+          <p>Philly Flame Cheesesteaks started as a tiny late-night window...</p>
+          <p>We keep it simple: ribeye, fresh rolls, real cheese.</p>
+          <p>Whether you're grabbing a lunch or watching the game—we've got you.</p>
+
+          <!-- Feature highlight chips -->
+          <div class="about-highlights">
+            <div class="pill">Locally baked rolls</div>
+            <div class="pill">Griddled to order</div>
+            <div class="pill">Veggie options</div>
+            <div class="pill">House-made sauces</div>
+          </div>
+        </div>
+
+        <!-- RIGHT: Card listing guest favorites -->
+        <div class="about-card">
+          <h3>What Guests Love</h3>
+          <ul>
+            <li><span>•</span> Cozy & fun black-white-red aesthetic</li>
+            <li><span>•</span> Friendly staff</li>
+            <li><span>•</span> Late-night hours</li>
+            <li><span>•</span> Great music atmosphere</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =======================================================
+       MENU SECTION
+  ======================================================== -->
+  <section id="menu">
+    <div class="container">
+
+      <!-- Section title -->
+      <div class="section-header">
+        <div class="section-kicker">Our Menu</div>
+        <h2 class="section-title">Cheesesteaks & More</h2>
+      </div>
+
+      <!-- Menu Grid -->
+      <div class="menu-grid">
+
+        <!-- Menu item card -->
+        <article class="menu-card">
+          <div class="menu-heading">
+            <h3>Classic Philly</h3>
+            <div class="menu-price">$12.50</div>
+          </div>
+          <p class="menu-desc">Ribeye, onions, provolone, toasted roll.</p>
+        </article>
+
+        <article class="menu-card">
+          <div class="menu-heading">
+            <h3>South Street Heat</h3>
+            <div class="menu-price">$13.75</div>
+          </div>
+          <p class="menu-desc">Ribeye, spicy cheese, jalapeños & peppers.</p>
+        </article>
+
+        <article class="menu-card">
+          <div class="menu-heading">
+            <h3>Mushroom Swiss Melt</h3>
+            <div class="menu-price">$13.25</div>
+          </div>
+          <p class="menu-desc">Mushrooms, onions, Swiss-provolone blend.</p>
+        </article>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =======================================================
+       LOCATION SECTION
+  ======================================================== -->
+  <section id="location">
+    <div class="container">
+
+      <div class="section-header">
+        <div class="section-kicker">Location</div>
+        <h2 class="section-title">Where to Find Us</h2>
+      </div>
+
+      <div class="location-grid">
+
+        <!-- LEFT: Information card -->
+        <div class="location-card">
+          <h3>Visit Philly Flame</h3>
+
+          <p><strong>Address:</strong><br>1234 South Market Street, Philadelphia PA</p>
+          <p><strong>Phone:</strong> (215) 555-0123</p>
+          <p><strong>Hours:</strong><br>
+            Mon–Thu: 11AM–10PM<br>
+            Fri–Sat: 11AM–1AM<br>
+            Sun: 12PM–9PM
+          </p>
+        </div>
+
+        <!-- RIGHT: Google map -->
+        <iframe title="Philly Flame Map" loading="lazy"
+          src="https://www.google.com/maps/embed?pb=!1m18!..."></iframe>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =======================================================
+       FOOTER
+  ======================================================== -->
+  <footer>
+    <div class="container footer-inner">
+      <span>&copy; <span id="year"></span> Philly Flame Cheesesteaks</span>
+
+      <div class="footer-links">
+        <a href="#about">About</a>
+        <a href="#menu">Menu</a>
+        <a href="#location">Location</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Dynamically sets the year -->
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
+</body>
+</html>
